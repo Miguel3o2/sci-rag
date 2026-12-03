@@ -125,12 +125,12 @@ def test_dense_cache_and_hybrid(articles, tmp_path):
     rows, texts, pm, qs = _setup(articles)
     gold = build_gold(texts, pm, qs)
     enc = HashEncoder()
-    dense = DenseRetriever(enc, texts, cache_dir=tmp_path, shard_size=3, search_block=4)  # force multi-shard/block
+    dense = DenseRetriever(enc, texts, cache_dir=tmp_path, shard_size=3, search_block=4)
     qtexts = [q["question"] for q in qs]
     m, _ = evaluate(dense.search(qtexts, 10), qs, gold)
     assert m["hit@10"] == 1.0
     n_files = len(list(dense.dir.glob("shard_*.npy")))
-    DenseRetriever(enc, texts, cache_dir=tmp_path, shard_size=3)  # reuses cache, no re-embedding
+    DenseRetriever(enc, texts, cache_dir=tmp_path, shard_size=3)
     assert len(list(dense.dir.glob("shard_*.npy"))) == n_files
     hyb = HybridRetriever([BM25Retriever(texts), dense])
     m, _ = evaluate(hyb.search(qtexts, 10), qs, gold)

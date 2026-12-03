@@ -44,7 +44,6 @@ class DenseRetriever:
         assert sum(len(s) for s in self.shards) == self.n, "cache/shard mismatch; delete " + str(self.dir)
 
     def _build(self, texts: list[str], shard_size: int) -> None:
-        # Resumable: finished shards are skipped, so an overnight job can be interrupted.
         for si, start in enumerate(range(0, len(texts), shard_size)):
             path = self.dir / f"shard_{si:05d}.npy"
             if path.exists():

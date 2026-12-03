@@ -38,11 +38,11 @@ def test_query_and_paging_dedupes_and_skips_missing_pmcid():
 
 
 def test_download_resumes_counts_404_and_respects_max(tmp_path):
-    get = make_get(PAGES, {"PMC1", "PMC3"})  # PMC2 -> 404
+    get = make_get(PAGES, {"PMC1", "PMC3"})
     s = download("q", tmp_path, max_articles=10, sleep=0, get=get)
     assert s == {"downloaded": 2, "already_had": 0, "not_available": 1}
     assert sorted(p.name for p in tmp_path.glob("*.xml")) == ["PMC1.xml", "PMC3.xml"]
-    s = download("q", tmp_path, max_articles=10, sleep=0, get=get)  # resume: nothing re-downloaded
+    s = download("q", tmp_path, max_articles=10, sleep=0, get=get)
     assert s["downloaded"] == 0 and s["already_had"] == 2
     assert not list(tmp_path.glob("*.part"))
     s = download("q", tmp_path / "b", max_articles=1, sleep=0, get=get)

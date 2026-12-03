@@ -95,7 +95,6 @@ def main() -> None:
     texts = raw if args.no_header else (chunks["header"] + "\n" + chunks["text"]).tolist()
     questions = [json.loads(l) for l in open(args.eval, encoding="utf-8") if l.strip()]
 
-    # Relevance is always judged on raw text, never on header-augmented text.
     gold = build_gold(raw, chunks["pmcid"].tolist(), questions, args.min_cov)
 
     retriever = make_retriever(args, texts)

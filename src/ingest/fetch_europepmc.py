@@ -92,7 +92,7 @@ def download(query: str, out: Path, max_articles: int, sleep: float = 0.2,
             continue
         tmp = dest.with_suffix(".part")
         tmp.write_bytes(body)
-        tmp.replace(dest)  # never leaves a half-written .xml if interrupted
+        tmp.replace(dest)
         stats["downloaded"] += 1
         n = stats["downloaded"]
         if n % 100 == 0:

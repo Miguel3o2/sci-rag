@@ -15,7 +15,6 @@ class STEncoder:
         self.name = model_name
         self.model = SentenceTransformer(model_name, device=device)
         self.model.max_seq_length = max_seq_length
-        # fp16 inference is fine on Turing (1660 Ti); it halves VRAM and is faster.
         if fp16 and str(self.model.device).startswith("cuda"):
             self.model.half()
         self.query_prefix = query_prefix

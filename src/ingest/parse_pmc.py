@@ -9,9 +9,8 @@ from typing import Iterable, Iterator
 
 from lxml import etree
 
-# Elements removed before text extraction (their tail text is preserved).
 DROP_XPATHS = (
-    ".//xref[@ref-type='bibr']",   # citation markers like [12]
+    ".//xref[@ref-type='bibr']",
     ".//table-wrap",
     ".//fig",
     ".//supplementary-material",
@@ -73,7 +72,7 @@ def parse_article(root: etree._Element, journals: list[str] | None = None,
             pmcid = v if v.upper().startswith("PMC") else f"PMC{v}"
             break
     if not pmcid and fallback_id and fallback_id.upper().startswith("PMC"):
-        pmcid = fallback_id.upper()  # e.g. taken from the file name PMC123.xml
+        pmcid = fallback_id.upper()
     if not pmcid:
         return None
 
